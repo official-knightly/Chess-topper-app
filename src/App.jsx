@@ -18,7 +18,7 @@ const brand = {
 }
 const navigation = [
   { id: 'evaluation', label: 'Evaluation', icon: <IconEval aria-hidden="true" /> },
-  { id: 'profiles', label: 'Profiles', icon: <Icon name="user" /> },
+  { id: 'profiles', label: 'Profiles', icon: <Icon name="home" /> },
   { id: 'setup', label: 'Setup', icon: <IconSetup aria-hidden="true" /> },
   { id: 'about', label: 'About', icon: <Icon name="info" /> },
   { id: 'settings', label: 'Settings', icon: <Icon name="settings" /> },
