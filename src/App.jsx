@@ -7,6 +7,7 @@ import ChessistSettings from './components/ChessistSettings'
 import EvaluationPage from './pages/EvaluationPage'
 import SetupPage from './pages/SetupPage'
 import AboutPage from './pages/AboutPage'
+import ProfilesPage from './components/ProfilesPage'
 import logo from './assets/chess-topper-knight.svg'
 
 const piecesKey = (fen) => (fen ? fen.split(' ')[0] : '')
@@ -17,6 +18,7 @@ const brand = {
 }
 const navigation = [
   { id: 'evaluation', label: 'Evaluation', icon: <IconEval aria-hidden="true" /> },
+  { id: 'profiles', label: 'Profiles', icon: <Icon name="user" /> },
   { id: 'setup', label: 'Setup', icon: <IconSetup aria-hidden="true" /> },
   { id: 'about', label: 'About', icon: <Icon name="info" /> },
   { id: 'settings', label: 'Settings', icon: <Icon name="settings" /> },
@@ -151,6 +153,7 @@ export default function App() {
         {page === 'evaluation' && <EvaluationPage ev={ev} pos={pos} status={status} gameSettings={settings.game}
           autoMoveStatus={autoMoveStatus} onOpenSetup={() => setPage('setup')} />}
         {page === 'setup' && <SetupPage status={status} />}
+        {page === 'profiles' && <ProfilesPage />}
         {page === 'settings' && <ChessistSettings gameSettings={settings.game} engineSettings={settings.engine}
           onGameChange={(key, value) => changeSetting('game', key, value)}
           onEngineChange={(key, value) => changeSetting('engine', key, value)}
