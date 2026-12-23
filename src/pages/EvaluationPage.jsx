@@ -19,7 +19,7 @@ const AUTO_MOVE_LABELS = {
 }
 
 function AutoMoveStatus({ status }) {
-  const label = AUTO_MOVE_LABELS[status?.state]
+  const label = typeof status?.move === 'string' ? AUTO_MOVE_LABELS[status?.state] : null
   const move = status?.move
   const promotion = move?.length === 5 ? `=${move[4].toUpperCase()}` : ''
   return <div role="status" aria-atomic="true" style={{ color: 'rgb(var(--fg-muted))' }}>
@@ -87,7 +87,7 @@ export default function EvaluationPage({ ev, pos, status, gameSettings, autoMove
     hint = hasPosition ? '' : `You're on ${site} — start a game to see analysis.`
   } else if (extOn) {
     label = 'Connected to extension'
-    hint = "Connected to the extension, but couldn't detect a game. Open a game on chess.com or lichess.org."
+    hint = "Connected to the extension, but couldn't detect a game. Open a supported chess site, or use an offline analysis board."
   } else {
     dot = labelColor = 'rgb(var(--status-red))'
     label = 'Disconnected'
